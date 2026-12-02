@@ -1,0 +1,16 @@
+column,rows,blank,blank_pct,distinct,min,max,top_values
+Date received,19579889,0,0.0,5478,2011-12-01,2026-12-01,"2026-11-10 (34,527); 2026-11-11 (34,376); 2025-01-17 (34,091); 2026-11-03 (33,981); 2026-10-28 (33,729)"
+Product,19579889,0,0.0,21,,,"Credit reporting or other personal consumer reports (13,877,551); Credit reporting, credit repair services, or other personal consumer reports (2,163,768); Debt collection (1,250,572); Mortgage (468,875); Checking or savings account (417,820)"
+Sub-product,19579889,235275,1.2,87,,,"Credit reporting (15,969,147); I do not know (525,765); General-purpose credit card or charge card (406,567); Checking account (398,526); (blank) (235,275)"
+Issue,19579889,6,0.0,180,,,"Incorrect information on your report (9,036,837); Improper use of your report (3,725,276); Problem with a company's investigation into an existing problem (2,628,490); Problem with a credit reporting company's investigation into an existing problem (589,318); Attempts to collect debt not owed (511,318)"
+Sub-issue,19579889,954515,4.87,273,,,"Information belongs to someone else (5,889,386); Reporting company used your report improperly (2,796,216); Their investigation did not fix an error on your report (1,711,897); Account information incorrect (1,613,853); Investigation took more than 30 days (1,152,949)"
+Company public response,19579889,8732699,44.6,12,,,"Company has responded to the consumer and the CFPB and chooses not to provide a public response (10,474,495); (blank) (8,732,699); Company believes it acted appropriately as authorized by contract or law (248,101); Company chooses not to provide a public response (52,473); Company disputes the facts presented in the complaint (17,567)"
+Company,19579889,0,0.0,8241,,,"TRANSUNION INTERMEDIATE HOLDINGS, INC. (5,411,975); EQUIFAX, INC. (5,204,239); Experian Information Solutions Inc. (4,900,951); BANK OF AMERICA, NATIONAL ASSOCIATION (192,899); JPMORGAN CHASE & CO. (181,616)"
+State,19579889,64182,0.33,64,,,"TX (2,746,201); FL (2,690,735); CA (1,918,589); GA (1,439,155); NY (1,115,170)"
+ZIP code,19579889,4069,0.02,37361,,,
+Tags,19579889,18734961,95.68,4,,,"(blank) (18,734,961); Servicemember (535,470); Older American (248,364); Older American, Servicemember (61,094)"
+Submitted via,19579889,0,0.0,6,,,"Web (18,937,796); Referral (281,630); Phone (223,015); Postal mail (111,381); Fax (25,644)"
+Date sent to company,19579889,0,0.0,5427,2011-12-01,2026-12-01,"2025-09-11 (49,543); 2026-11-10 (38,648); 2026-07-17 (34,879); 2026-11-11 (34,209); 2026-11-03 (33,853)"
+Company response to consumer,19579889,21,0.0,9,,,"Closed with explanation (12,127,282); Closed with non-monetary relief (6,510,130); In progress (637,286); Closed with monetary relief (227,541); Untimely response (36,847)"
+Timely response?,19579889,0,0.0,2,,,"Yes (19,464,416); No (115,473)"
+Complaint ID,19579889,0,0.0,19579889,,,
