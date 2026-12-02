@@ -56,7 +56,3 @@ used in this project is located by its Complaint ID.
 1. Download and unzip the file from the direct link above.
 2. Put `complaints.csv` in a `data/` folder beside this repository (it is git-ignored).
 3. Run: `python3 analysis/01_products_issues.py path/to/complaints.csv`
-
-HUNCH-decision.md is the HUNCH file, the HUNCH md file was before I understood the task
-
-
