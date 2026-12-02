@@ -1,0 +1,19 @@
+column,rows,blank,blank_pct,distinct,min,max,top_values
+Date received,4496055,0,0.0,4416.0,2011-12-01,2024-01-04,"2023-12-19 (5,702); 2023-12-12 (5,429); 2023-12-14 (5,234); 2023-12-07 (5,199); 2023-11-09 (5,190)"
+Product,4496055,0,0.0,21.0,,,"Credit reporting, credit repair services, or other personal consumer reports (2,163,891); Debt collection (526,160); Credit reporting or other personal consumer reports (397,927); Mortgage (390,236); Credit card or prepaid card (206,374)"
+Sub-product,4496055,235291,5.23,87.0,,,"Credit reporting (2,538,328); (blank) (235,291); Checking account (215,183); General-purpose credit card or charge card (177,414); I do not know (118,571)"
+Issue,4496055,0,0.0,177.0,,,"Incorrect information on your report (1,230,877); Improper use of your report (628,513); Problem with a credit reporting company's investigation into an existing problem (589,339); Attempts to collect debt not owed (192,059); Managing an account (119,561)"
+Sub-issue,4496055,724454,16.11,273.0,,,"Information belongs to someone else (814,389); (blank) (724,454); Reporting company used your report improperly (414,164); Their investigation did not fix an error on your report (390,436); Credit inquiries on your report that you don't recognize (210,240)"
+Consumer complaint narrative,4496055,2864936,63.72,,,,
+Company public response,4496055,2368592,52.68,12.0,,,"(blank) (2,368,592); Company has responded to the consumer and the CFPB and chooses not to provide a public response (1,890,681); Company believes it acted appropriately as authorized by contract or law (134,102); Company chooses not to provide a public response (52,473); Company believes the complaint is the result of a misunderstanding (12,823)"
+Company,4496055,0,0.0,7086.0,,,"EQUIFAX, INC. (888,778); TRANSUNION INTERMEDIATE HOLDINGS, INC. (805,220); Experian Information Solutions Inc. (739,482); BANK OF AMERICA, NATIONAL ASSOCIATION (135,558); WELLS FARGO & COMPANY (123,567)"
+State,4496055,43902,0.98,64.0,,,"FL (529,634); CA (521,846); TX (467,533); GA (302,561); NY (288,568)"
+ZIP code,4496055,30223,0.67,33307.0,,,
+Tags,4496055,4045483,89.98,4.0,,,"(blank) (4,045,483); Servicemember (262,651); Older American (151,050); Older American, Servicemember (36,871)"
+Consumer consent provided?,4496055,914488,20.34,6.0,,,"Consent not provided (1,747,811); Consent provided (1,631,893); N/A (760,173); Other (193,881); (blank) (154,315)"
+Submitted via,4496055,0,0.0,7.0,,,"Web (3,959,750); Referral (244,634); Phone (172,514); Postal mail (91,833); Fax (25,658)"
+Date sent to company,4496055,0,0.0,4365.0,2011-12-01,2024-01-04,"2023-12-19 (5,929); 2023-12-12 (5,409); 2023-12-14 (5,331); 2023-11-09 (5,249); 2023-12-07 (5,244)"
+Company response to consumer,4496055,10,0.0,9.0,,,"Closed with explanation (3,167,837); Closed with non-monetary relief (1,000,818); Closed with monetary relief (145,072); In progress (131,309); Closed without relief (17,868)"
+Timely response?,4496055,0,0.0,2.0,,,"Yes (4,440,295); No (55,760)"
+Consumer disputed?,4496055,3727700,82.91,3.0,,,"N/A (3,727,700); No (619,977); Yes (148,378)"
+Complaint ID,4496055,0,0.0,4496055.0,,,

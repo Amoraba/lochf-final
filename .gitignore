@@ -1,6 +1,6 @@
 # raw data is too large for GitHub; see data/README.md for download
 data/*
-!data/README.md
+!data/*.md
 *.csv.zip
 complaints.csv
 .DS_Store
