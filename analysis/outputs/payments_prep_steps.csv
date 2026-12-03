@@ -1,0 +1,4 @@
+step,action,rows_before,rows_after,removed,why
+0,"Full file, no filter",19579889,19579889,0,Every row read in 1M-row chunks.
+1,"Keep Product == ""Money transfer, virtual currency, or money service""",19579889,200783,19379106,"The seat is a payments firm. Retired labels kept out (see note): Money transfers 5,354, Virtual currency 18"
+2,For outcome rates only: keep closed complaints (relief + no-relief codes),200783,198609,2174,"""In progress"", ""Untimely response"" and blank are not outcomes."

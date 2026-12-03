@@ -1,0 +1,851 @@
+{
+ "meta": {
+  "title": "Payments complaints summary for the decision view",
+  "firm": "Typical, unnamed US money-transfer firm (industry-wide CFPB evidence; not a real firm's data)",
+  "source": "CFPB Consumer Complaint Database, complaints.csv, snapshot 2 Dec 2026",
+  "source_sha256": "c8fc9bdd92fd4863083328b43801370e45904b095cd8b7f25ec4ccb8773be0c7",
+  "file": "complaints.csv",
+  "filter": "Product == \"Money transfer, virtual currency, or money service\"",
+  "rows_in_file": 19579889,
+  "rows_after_filter": 200783,
+  "period": [
+   "2017-04-24",
+   "2026-12-01"
+  ],
+  "relief_codes": [
+   "Closed with monetary relief",
+   "Closed with non-monetary relief",
+   "Closed with relief"
+  ],
+  "no_relief_codes": [
+   "Closed",
+   "Closed with explanation",
+   "Closed without relief"
+  ],
+  "privacy_rule": "Figures about fewer than 3 complaints are withheld.",
+  "script": "analysis/03_payments_summary.py",
+  "generated_utc": "2026-12-03 20:10"
+ },
+ "headline": {
+  "complaints": 200783,
+  "timely_yes": 197374,
+  "timely_pct": 98.3,
+  "closed": 198609,
+  "relief": 20156,
+  "relief_pct_of_closed": 10.15,
+  "explanation_only": 178453,
+  "explanation_only_pct_of_closed": 89.85,
+  "outcomes": {
+   "Closed with explanation": 178453,
+   "Closed with monetary relief": 12276,
+   "Closed with non-monetary relief": 7880,
+   "In progress": 1563,
+   "Untimely response": 611
+  }
+ },
+ "hidden_figure": {
+  "label": "Timely, but not fixed",
+  "timely_and_closed": 195811,
+  "timely_and_explanation_only": 175840,
+  "pct_of_timely_closed_that_were_explanation_only": 89.8,
+  "filter": "Product == \"Money transfer, virtual currency, or money service\" AND Timely response? == \"Yes\" AND response is a closed code"
+ },
+ "by_year": {
+  "2025": {
+   "complaints": 84619,
+   "timely_pct": 98.79,
+   "closed": 84508,
+   "relief_pct": 3.95,
+   "explanation_only_pct": 96.05
+  },
+  "2026": {
+   "complaints": 36151,
+   "timely_pct": 97.84,
+   "closed": 34312,
+   "relief_pct": 15.82,
+   "explanation_only_pct": 84.18
+  },
+  "2024": {
+   "complaints": 16751,
+   "timely_pct": 97.7,
+   "closed": 16699,
+   "relief_pct": 12.99,
+   "explanation_only_pct": 87.01
+  },
+  "2021": {
+   "complaints": 13896,
+   "timely_pct": 97.59,
+   "closed": 13869,
+   "relief_pct": 17.31,
+   "explanation_only_pct": 82.69
+  },
+  "2023": {
+   "complaints": 13749,
+   "timely_pct": 98.16,
+   "closed": 13723,
+   "relief_pct": 12.26,
+   "explanation_only_pct": 87.74
+  },
+  "2022": {
+   "complaints": 13534,
+   "timely_pct": 98.39,
+   "closed": 13503,
+   "relief_pct": 14.26,
+   "explanation_only_pct": 85.74
+  },
+  "2020": {
+   "complaints": 8306,
+   "timely_pct": 98.39,
+   "closed": 8282,
+   "relief_pct": 15.37,
+   "explanation_only_pct": 84.63
+  },
+  "2018": {
+   "complaints": 5430,
+   "timely_pct": 98.32,
+   "closed": 5409,
+   "relief_pct": 12.78,
+   "explanation_only_pct": 87.22
+  },
+  "2019": {
+   "complaints": 5082,
+   "timely_pct": 97.5,
+   "closed": 5052,
+   "relief_pct": 16.15,
+   "explanation_only_pct": 83.85
+  },
+  "2017": {
+   "complaints": 3265,
+   "timely_pct": 98.32,
+   "closed": 3252,
+   "relief_pct": 13.35,
+   "explanation_only_pct": 86.65
+  }
+ },
+ "by_issue": {
+  "Other transaction problem": {
+   "complaints": 73098,
+   "timely_pct": 99.21,
+   "closed": 72735,
+   "relief_pct": 4.69,
+   "explanation_only_pct": 95.31
+  },
+  "Fraud or scam": {
+   "complaints": 49583,
+   "timely_pct": 98.03,
+   "closed": 48976,
+   "relief_pct": 10.42,
+   "explanation_only_pct": 89.58
+  },
+  "Unauthorized transactions or other transaction problem": {
+   "complaints": 19958,
+   "timely_pct": 98.61,
+   "closed": 19635,
+   "relief_pct": 17.37,
+   "explanation_only_pct": 82.63
+  },
+  "Money was not available when promised": {
+   "complaints": 13584,
+   "timely_pct": 94.95,
+   "closed": 13321,
+   "relief_pct": 15.04,
+   "explanation_only_pct": 84.96
+  },
+  "Managing, opening, or closing your mobile wallet account": {
+   "complaints": 13079,
+   "timely_pct": 98.84,
+   "closed": 12932,
+   "relief_pct": 15.15,
+   "explanation_only_pct": 84.85
+  },
+  "Trouble accessing funds in your mobile or digital wallet": {
+   "complaints": 8720,
+   "timely_pct": 97.76,
+   "closed": 8510,
+   "relief_pct": 18.3,
+   "explanation_only_pct": 81.7
+  },
+  "Other service problem": {
+   "complaints": 6053,
+   "timely_pct": 97.9,
+   "closed": 5980,
+   "relief_pct": 10.5,
+   "explanation_only_pct": 89.5
+  },
+  "Confusing or missing disclosures": {
+   "complaints": 4743,
+   "timely_pct": 97.83,
+   "closed": 4698,
+   "relief_pct": 9.15,
+   "explanation_only_pct": 90.85
+  },
+  "Unexpected or other fees": {
+   "complaints": 2904,
+   "timely_pct": 97.52,
+   "closed": 2863,
+   "relief_pct": 16.59,
+   "explanation_only_pct": 83.41
+  },
+  "Problem with customer service": {
+   "complaints": 2877,
+   "timely_pct": 97.74,
+   "closed": 2841,
+   "relief_pct": 12.11,
+   "explanation_only_pct": 87.89
+  },
+  "Wrong amount charged or received": {
+   "complaints": 1909,
+   "timely_pct": 97.12,
+   "closed": 1893,
+   "relief_pct": 17.17,
+   "explanation_only_pct": 82.83
+  },
+  "Confusing or misleading advertising or marketing": {
+   "complaints": 1228,
+   "timely_pct": 95.52,
+   "closed": 1208,
+   "relief_pct": 12.09,
+   "explanation_only_pct": 87.91
+  },
+  "Problem adding money": {
+   "complaints": 1119,
+   "timely_pct": 97.94,
+   "closed": 1116,
+   "relief_pct": 8.87,
+   "explanation_only_pct": 91.13
+  },
+  "Lost or stolen money order": {
+   "complaints": 1039,
+   "timely_pct": 98.27,
+   "closed": 1023,
+   "relief_pct": 12.61,
+   "explanation_only_pct": 87.39
+  },
+  "Lost or stolen check": {
+   "complaints": 427,
+   "timely_pct": 97.19,
+   "closed": 425,
+   "relief_pct": 12.24,
+   "explanation_only_pct": 87.76
+  },
+  "Overdraft, savings, or rewards features": {
+   "complaints": 282,
+   "timely_pct": 96.81,
+   "closed": 276,
+   "relief_pct": 20.65,
+   "explanation_only_pct": 79.35
+  },
+  "Incorrect exchange rate": {
+   "complaints": 180,
+   "timely_pct": 96.67,
+   "closed": 177,
+   "relief_pct": 18.08,
+   "explanation_only_pct": 81.92
+  }
+ },
+ "by_sub_product": {
+  "Domestic (US) money transfer": {
+   "complaints": 87291,
+   "timely_pct": 99.33,
+   "closed": 86802,
+   "relief_pct": 5.37,
+   "explanation_only_pct": 94.63
+  },
+  "Mobile or digital wallet": {
+   "complaints": 65153,
+   "timely_pct": 98.53,
+   "closed": 64274,
+   "relief_pct": 15.14,
+   "explanation_only_pct": 84.86
+  },
+  "Virtual currency": {
+   "complaints": 23045,
+   "timely_pct": 96.68,
+   "closed": 22651,
+   "relief_pct": 12.1,
+   "explanation_only_pct": 87.9
+  },
+  "International money transfer": {
+   "complaints": 15327,
+   "timely_pct": 95.13,
+   "closed": 15097,
+   "relief_pct": 12.25,
+   "explanation_only_pct": 87.75
+  },
+  "Money order, traveler's check or cashier's check": {
+   "complaints": 2820,
+   "timely_pct": 98.33,
+   "closed": 2769,
+   "relief_pct": 11.16,
+   "explanation_only_pct": 88.84
+  },
+  "Check cashing service": {
+   "complaints": 2357,
+   "timely_pct": 97.88,
+   "closed": 2326,
+   "relief_pct": 10.06,
+   "explanation_only_pct": 89.94
+  },
+  "Foreign currency exchange": {
+   "complaints": 1458,
+   "timely_pct": 95.34,
+   "closed": 1434,
+   "relief_pct": 13.6,
+   "explanation_only_pct": 86.4
+  },
+  "Traveler's check or cashier's check": {
+   "complaints": 983,
+   "timely_pct": 98.07,
+   "closed": 980,
+   "relief_pct": 13.67,
+   "explanation_only_pct": 86.33
+  },
+  "Debt settlement": {
+   "complaints": 946,
+   "timely_pct": 86.05,
+   "closed": 882,
+   "relief_pct": 16.78,
+   "explanation_only_pct": 83.22
+  },
+  "Money order": {
+   "complaints": 776,
+   "timely_pct": 97.81,
+   "closed": 772,
+   "relief_pct": 9.59,
+   "explanation_only_pct": 90.41
+  },
+  "Refund anticipation check": {
+   "complaints": 627,
+   "timely_pct": 97.29,
+   "closed": 622,
+   "relief_pct": 12.22,
+   "explanation_only_pct": 87.78
+  }
+ },
+ "by_channel": {
+  "Web": {
+   "complaints": 188947,
+   "timely_pct": 98.34,
+   "closed": 186871,
+   "relief_pct": 9.97,
+   "explanation_only_pct": 90.03
+  },
+  "Phone": {
+   "complaints": 7969,
+   "timely_pct": 97.45,
+   "closed": 7909,
+   "relief_pct": 12.83,
+   "explanation_only_pct": 87.17
+  },
+  "Referral": {
+   "complaints": 2968,
+   "timely_pct": 98.25,
+   "closed": 2939,
+   "relief_pct": 13.75,
+   "explanation_only_pct": 86.25
+  },
+  "Postal mail": {
+   "complaints": 821,
+   "timely_pct": 97.56,
+   "closed": 813,
+   "relief_pct": 11.19,
+   "explanation_only_pct": 88.81
+  },
+  "Fax": {
+   "complaints": 76,
+   "timely_pct": 96.05,
+   "closed": 75,
+   "relief_pct": 16.0,
+   "explanation_only_pct": 84.0
+  },
+  "Email": {
+   "complaints": null,
+   "suppressed": true
+  }
+ },
+ "by_tag": {
+  "(not reported)": {
+   "complaints": 175956,
+   "timely_pct": 98.33,
+   "closed": 174133,
+   "relief_pct": 9.63,
+   "explanation_only_pct": 90.37
+  },
+  "Servicemember": {
+   "complaints": 12190,
+   "timely_pct": 98.13,
+   "closed": 12038,
+   "relief_pct": 11.85,
+   "explanation_only_pct": 88.15
+  },
+  "Older American": {
+   "complaints": 10130,
+   "timely_pct": 98.12,
+   "closed": 9963,
+   "relief_pct": 15.45,
+   "explanation_only_pct": 84.55
+  },
+  "Older American, Servicemember": {
+   "complaints": 2507,
+   "timely_pct": 98.24,
+   "closed": 2475,
+   "relief_pct": 17.05,
+   "explanation_only_pct": 82.95
+  }
+ },
+ "by_state": {
+  "CA": {
+   "complaints": 23925,
+   "timely_pct": 98.14,
+   "closed": 23637,
+   "relief_pct": 12.84,
+   "explanation_only_pct": 87.16
+  },
+  "TX": {
+   "complaints": 18318,
+   "timely_pct": 98.45,
+   "closed": 18126,
+   "relief_pct": 8.72,
+   "explanation_only_pct": 91.28
+  },
+  "FL": {
+   "complaints": 16261,
+   "timely_pct": 98.31,
+   "closed": 16077,
+   "relief_pct": 10.47,
+   "explanation_only_pct": 89.53
+  },
+  "NY": {
+   "complaints": 13554,
+   "timely_pct": 98.56,
+   "closed": 13431,
+   "relief_pct": 11.41,
+   "explanation_only_pct": 88.59
+  },
+  "IL": {
+   "complaints": 10449,
+   "timely_pct": 98.83,
+   "closed": 10399,
+   "relief_pct": 6.45,
+   "explanation_only_pct": 93.55
+  },
+  "GA": {
+   "complaints": 10098,
+   "timely_pct": 98.64,
+   "closed": 9993,
+   "relief_pct": 6.69,
+   "explanation_only_pct": 93.31
+  },
+  "": {
+   "complaints": 10076,
+   "timely_pct": 97.14,
+   "closed": 9956,
+   "relief_pct": 6.69,
+   "explanation_only_pct": 93.31
+  },
+  "PA": {
+   "complaints": 6424,
+   "timely_pct": 98.19,
+   "closed": 6343,
+   "relief_pct": 10.85,
+   "explanation_only_pct": 89.15
+  },
+  "NC": {
+   "complaints": 6408,
+   "timely_pct": 98.31,
+   "closed": 6333,
+   "relief_pct": 8.78,
+   "explanation_only_pct": 91.22
+  },
+  "NJ": {
+   "complaints": 5959,
+   "timely_pct": 98.09,
+   "closed": 5894,
+   "relief_pct": 11.62,
+   "explanation_only_pct": 88.38
+  },
+  "OH": {
+   "complaints": 5289,
+   "timely_pct": 98.49,
+   "closed": 5234,
+   "relief_pct": 10.6,
+   "explanation_only_pct": 89.4
+  },
+  "VA": {
+   "complaints": 5237,
+   "timely_pct": 98.3,
+   "closed": 5187,
+   "relief_pct": 10.24,
+   "explanation_only_pct": 89.76
+  },
+  "MI": {
+   "complaints": 5153,
+   "timely_pct": 98.49,
+   "closed": 5096,
+   "relief_pct": 9.12,
+   "explanation_only_pct": 90.88
+  },
+  "MD": {
+   "complaints": 4417,
+   "timely_pct": 98.39,
+   "closed": 4383,
+   "relief_pct": 11.13,
+   "explanation_only_pct": 88.87
+  },
+  "SC": {
+   "complaints": 3709,
+   "timely_pct": 98.44,
+   "closed": 3665,
+   "relief_pct": 6.66,
+   "explanation_only_pct": 93.34
+  },
+  "TN": {
+   "complaints": 3698,
+   "timely_pct": 98.57,
+   "closed": 3651,
+   "relief_pct": 9.45,
+   "explanation_only_pct": 90.55
+  },
+  "AZ": {
+   "complaints": 3647,
+   "timely_pct": 98.27,
+   "closed": 3600,
+   "relief_pct": 10.92,
+   "explanation_only_pct": 89.08
+  },
+  "WA": {
+   "complaints": 3498,
+   "timely_pct": 97.17,
+   "closed": 3438,
+   "relief_pct": 14.95,
+   "explanation_only_pct": 85.05
+  },
+  "MA": {
+   "complaints": 3262,
+   "timely_pct": 97.95,
+   "closed": 3207,
+   "relief_pct": 15.78,
+   "explanation_only_pct": 84.22
+  },
+  "AL": {
+   "complaints": 3046,
+   "timely_pct": 98.79,
+   "closed": 3022,
+   "relief_pct": 5.99,
+   "explanation_only_pct": 94.01
+  },
+  "IN": {
+   "complaints": 2964,
+   "timely_pct": 98.72,
+   "closed": 2937,
+   "relief_pct": 7.39,
+   "explanation_only_pct": 92.61
+  },
+  "LA": {
+   "complaints": 2808,
+   "timely_pct": 99.07,
+   "closed": 2785,
+   "relief_pct": 6.61,
+   "explanation_only_pct": 93.39
+  },
+  "CO": {
+   "complaints": 2770,
+   "timely_pct": 98.01,
+   "closed": 2726,
+   "relief_pct": 14.89,
+   "explanation_only_pct": 85.11
+  },
+  "MO": {
+   "complaints": 2642,
+   "timely_pct": 98.68,
+   "closed": 2613,
+   "relief_pct": 11.37,
+   "explanation_only_pct": 88.63
+  },
+  "NV": {
+   "complaints": 2557,
+   "timely_pct": 98.44,
+   "closed": 2533,
+   "relief_pct": 9.91,
+   "explanation_only_pct": 90.09
+  },
+  "MN": {
+   "complaints": 2103,
+   "timely_pct": 98.53,
+   "closed": 2084,
+   "relief_pct": 11.95,
+   "explanation_only_pct": 88.05
+  },
+  "MS": {
+   "complaints": 2065,
+   "timely_pct": 99.03,
+   "closed": 2051,
+   "relief_pct": 4.49,
+   "explanation_only_pct": 95.51
+  },
+  "WI": {
+   "complaints": 1983,
+   "timely_pct": 98.59,
+   "closed": 1960,
+   "relief_pct": 10.41,
+   "explanation_only_pct": 89.59
+  },
+  "CT": {
+   "complaints": 1872,
+   "timely_pct": 98.56,
+   "closed": 1859,
+   "relief_pct": 13.18,
+   "explanation_only_pct": 86.82
+  },
+  "OR": {
+   "complaints": 1786,
+   "timely_pct": 98.15,
+   "closed": 1769,
+   "relief_pct": 14.3,
+   "explanation_only_pct": 85.7
+  },
+  "KY": {
+   "complaints": 1561,
+   "timely_pct": 98.53,
+   "closed": 1547,
+   "relief_pct": 10.28,
+   "explanation_only_pct": 89.72
+  },
+  "OK": {
+   "complaints": 1513,
+   "timely_pct": 98.02,
+   "closed": 1495,
+   "relief_pct": 9.63,
+   "explanation_only_pct": 90.37
+  },
+  "AR": {
+   "complaints": 1418,
+   "timely_pct": 98.1,
+   "closed": 1409,
+   "relief_pct": 5.96,
+   "explanation_only_pct": 94.04
+  },
+  "UT": {
+   "complaints": 1033,
+   "timely_pct": 97.58,
+   "closed": 1015,
+   "relief_pct": 16.85,
+   "explanation_only_pct": 83.15
+  },
+  "IA": {
+   "complaints": 902,
+   "timely_pct": 98.78,
+   "closed": 893,
+   "relief_pct": 11.87,
+   "explanation_only_pct": 88.13
+  },
+  "KS": {
+   "complaints": 888,
+   "timely_pct": 97.75,
+   "closed": 873,
+   "relief_pct": 11.23,
+   "explanation_only_pct": 88.77
+  },
+  "DC": {
+   "complaints": 830,
+   "timely_pct": 97.35,
+   "closed": 823,
+   "relief_pct": 11.06,
+   "explanation_only_pct": 88.94
+  },
+  "DE": {
+   "complaints": 814,
+   "timely_pct": 98.28,
+   "closed": 809,
+   "relief_pct": 11.25,
+   "explanation_only_pct": 88.75
+  },
+  "NM": {
+   "complaints": 717,
+   "timely_pct": 98.88,
+   "closed": 707,
+   "relief_pct": 10.04,
+   "explanation_only_pct": 89.96
+  },
+  "NE": {
+   "complaints": 561,
+   "timely_pct": 97.86,
+   "closed": 550,
+   "relief_pct": 14.55,
+   "explanation_only_pct": 85.45
+  },
+  "WV": {
+   "complaints": 550,
+   "timely_pct": 98.0,
+   "closed": 544,
+   "relief_pct": 10.48,
+   "explanation_only_pct": 89.52
+  },
+  "ID": {
+   "complaints": 521,
+   "timely_pct": 98.08,
+   "closed": 511,
+   "relief_pct": 15.85,
+   "explanation_only_pct": 84.15
+  },
+  "HI": {
+   "complaints": 467,
+   "timely_pct": 98.29,
+   "closed": 461,
+   "relief_pct": 17.35,
+   "explanation_only_pct": 82.65
+  },
+  "RI": {
+   "complaints": 438,
+   "timely_pct": 98.17,
+   "closed": 435,
+   "relief_pct": 15.17,
+   "explanation_only_pct": 84.83
+  },
+  "NH": {
+   "complaints": 418,
+   "timely_pct": 96.41,
+   "closed": 408,
+   "relief_pct": 19.36,
+   "explanation_only_pct": 80.64
+  },
+  "MT": {
+   "complaints": 306,
+   "timely_pct": 97.06,
+   "closed": 300,
+   "relief_pct": 15.67,
+   "explanation_only_pct": 84.33
+  },
+  "ME": {
+   "complaints": 305,
+   "timely_pct": 99.02,
+   "closed": 302,
+   "relief_pct": 14.24,
+   "explanation_only_pct": 85.76
+  },
+  "WY": {
+   "complaints": 273,
+   "timely_pct": 95.97,
+   "closed": 270,
+   "relief_pct": 13.33,
+   "explanation_only_pct": 86.67
+  },
+  "PR": {
+   "complaints": 263,
+   "timely_pct": 97.72,
+   "closed": 258,
+   "relief_pct": 17.05,
+   "explanation_only_pct": 82.95
+  },
+  "AK": {
+   "complaints": 260,
+   "timely_pct": 96.92,
+   "closed": 259,
+   "relief_pct": 10.42,
+   "explanation_only_pct": 89.58
+  },
+  "SD": {
+   "complaints": 212,
+   "timely_pct": 97.64,
+   "closed": 206,
+   "relief_pct": 13.11,
+   "explanation_only_pct": 86.89
+  },
+  "ND": {
+   "complaints": 185,
+   "timely_pct": 98.38,
+   "closed": 183,
+   "relief_pct": 15.85,
+   "explanation_only_pct": 84.15
+  },
+  "VT": {
+   "complaints": 143,
+   "timely_pct": 97.2,
+   "closed": 139,
+   "relief_pct": 20.86,
+   "explanation_only_pct": 79.14
+  },
+  "AE": {
+   "complaints": 67,
+   "timely_pct": 98.51,
+   "closed": 67,
+   "relief_pct": 14.93,
+   "explanation_only_pct": 85.07
+  },
+  "AP": {
+   "complaints": 50,
+   "timely_pct": 98.0,
+   "closed": 50,
+   "relief_pct": 16.0,
+   "explanation_only_pct": 84.0
+  },
+  "UNITED STATES MINOR OUTLYING ISLANDS": {
+   "complaints": 32,
+   "timely_pct": 93.75,
+   "closed": 29,
+   "relief_pct": 13.79,
+   "explanation_only_pct": 86.21
+  },
+  "GU": {
+   "complaints": 31,
+   "timely_pct": 96.77,
+   "closed": 31,
+   "relief_pct": 9.68,
+   "explanation_only_pct": 90.32
+  },
+  "VI": {
+   "complaints": 28,
+   "timely_pct": 96.43,
+   "closed": 27,
+   "relief_pct": 14.81,
+   "explanation_only_pct": 85.19
+  },
+  "AA": {
+   "complaints": 6,
+   "timely_pct": 100.0,
+   "closed": 6,
+   "relief_pct": 0.0,
+   "explanation_only_pct": 100.0
+  },
+  "AS": {
+   "complaints": 5,
+   "timely_pct": 100.0,
+   "closed": 5,
+   "relief_pct": 0.0,
+   "explanation_only_pct": 100.0
+  },
+  "MP": {
+   "complaints": 5,
+   "timely_pct": 100.0,
+   "closed": 5,
+   "relief_pct": 20.0,
+   "explanation_only_pct": 80.0
+  },
+  "FM": {
+   "complaints": null,
+   "suppressed": true
+  },
+  "MH": {
+   "complaints": null,
+   "suppressed": true
+  }
+ },
+ "companies": {
+  "distinct": 1143,
+  "top5_share_pct": 66.28,
+  "note": "Industry concentration only; the firm in this case is typical and unnamed."
+ },
+ "public_response": {
+  "(blank)": 172319,
+  "Company has responded to the consumer and the CFPB and chooses not to provide a public response": 25311,
+  "Company believes it acted appropriately as authorized by contract or law": 2032,
+  "Company believes complaint caused principally by actions of third party outside the control or direction of the company": 396,
+  "Company believes the complaint is the result of a misunderstanding": 207,
+  "Company believes the complaint provided an opportunity to answer consumer's questions": 178,
+  "Company believes complaint is the result of an isolated error": 146,
+  "Company believes complaint represents an opportunity for improvement to better serve consumers": 96,
+  "Company disputes the facts presented in the complaint": 71,
+  "Company can't verify or dispute the facts in the complaint": 24,
+  "Company believes complaint relates to a discontinued policy or procedure": 3
+ }
+}
