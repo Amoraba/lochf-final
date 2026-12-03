@@ -16,6 +16,7 @@ Both files are kept unedited, as committed.
 | [`HUNCH-decision.md`](HUNCH-decision.md) | Decision hunch the analysis tests |
 | [`CASE.md`](CASE.md) | Seat, firm and the people decision |
 | [`data/`](data/) | Dataset sources, licences, fingerprints ([README](data/README.md)) and [data dictionary](data/DATA_DICTIONARY.md). Raw data is not stored here (too large). |
-| [`analysis/`](analysis/) | Python scripts run on the full file, and their output tables |
+| [`summary.json`](summary.json) | The stored summary the pages read (payments; built by `analysis/03_payments_summary.py`) |
+| [`analysis/`](analysis/) | Python scripts run on the full file, their output tables, and the [preparation steps](analysis/PREPARATION.md) |
 | [`ai-log/`](ai-log/) | Log of consequential AI steps and how each was checked |
 | [`dead-ends/`](dead-ends/) | Routes tried and abandoned, and why |
