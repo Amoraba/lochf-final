@@ -204,7 +204,7 @@
     <ol class="steps">
       <li><b>1. Flag it</b>Say what still needs fixing</li>
       <li><b>2. Get a reference</b>Keep it to track your flag</li>
-      <li><b>3. See the status</b>A team lead must review it</li>
+      <li><b>3. See the status</b>A Tier 2 person must review it</li>
     </ol>
     <div class="grid">
       <form id="flag-form" class="span-6">
@@ -230,7 +230,7 @@
     </div>
     <label style="margin-top:16px">Who else sees a flag</label>
     <div class="who">
-      <div><b>Complaints team lead</b>Sees each flag and must reopen and review the case.</div>
+      <div><b>Tier 2 support (a person)</b>Sees each flag, must review every case and, if the firm made a mistake, compensate the customer.</div>
       <div><b>CPO and board</b>See only the count, and only at 3 or more flags, so no customer can be singled out.<br><span id="staff" class="muted"></span></div>
     </div>
   </section>
@@ -342,7 +342,7 @@ function renderFlags() {
       `<span class="status ${done ? "done" : "open"}">${done ? "✓ " : "● "}${f.status}</span></div>` +
       `<div style="margin-top:6px">${esc(f.what)}</div><div class="muted">${esc(f.text)}</div>` +
       `<div class="muted" style="font-size:.78rem;margin:4px 0 8px">Updated ${new Date(f.at).toLocaleString()}</div>` +
-      (done ? "" : `<button class="btn ghost" data-i="${i}">Simulate team lead: mark reviewed</button>`) + `</div>`;
+      (done ? "" : `<button class="btn ghost" data-i="${i}">Simulate Tier 2: mark reviewed</button>`) + `</div>`;
   }).join("") : `<p class="muted">None yet. Flags you raise appear here with their status.</p>`;
   const n = flags.length;
   $("staff").textContent = "Simulated count now: " + (n >= 3 ? `${n} flags.` : "withheld (fewer than 3).");
@@ -352,7 +352,7 @@ $("flag-form").addEventListener("submit", e => {
   e.preventDefault();
   const flags = load();
   const ref = "NF-" + Date.now().toString(36).toUpperCase().slice(-6);
-  flags.push({ ref, what: $("f-what").value, text: $("f-text").value.trim(), status: "Open: waiting for team lead", at: Date.now() });
+  flags.push({ ref, what: $("f-what").value, text: $("f-text").value.trim(), status: "Open: escalated to Tier 2 support", at: Date.now() });
   save(flags);
   $("f-msg").innerHTML = `<span class="ok-msg">✓ Flagged.</span> Your reference is <span class="ref">${ref}</span>.`;
   e.target.reset();
@@ -363,7 +363,7 @@ $("mine").addEventListener("click", e => {
   const i = e.target.dataset.i;
   if (i === undefined) return;
   const flags = load();
-  flags[i].status = "Reviewed: case reopened";
+  flags[i].status = "Reviewed by Tier 2: compensation considered";
   flags[i].at = Date.now();
   save(flags);
   renderFlags();
