@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast is not the same as fixed</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6474; --line:#dde1e8; --bg:#f6f7f9; --accent:#b4462f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 40px; }
+  .who { color:var(--muted); font-size:.9rem; margin:0 0 6px; }
+  h1 { font-size:2rem; line-height:1.15; margin:0 0 12px; }
+  p { margin:0 0 12px; }
+  ol { list-style:none; padding:0; margin:20px 0; }
+  li { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+  .n { font-size:2.2rem; font-weight:700; color:var(--accent); line-height:1; }
+  .src { font-size:.8rem; color:var(--muted); margin-top:8px; overflow-wrap:anywhere; }
+  .cta { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; padding:12px 18px; border-radius:8px; font-weight:600; margin:6px 8px 6px 0; }
+  .cta.alt { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; margin-top:24px; }
+  a { color:#1f4fa3; }
+  @media (max-width:480px) { h1 { font-size:1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="who">For customers of a typical, unnamed US money-transfer firm</p>
+  <h1>Fast is not the same as fixed.</h1>
+  <p>When a payment goes wrong, a quick reply is not enough. We are proposing to measure our complaints team on whether
+  your problem was <strong>fixed</strong>, not only on how <strong>fast</strong> they answered. Our board decides.</p>
+
+  <ol>
+    <li>
+      <div class="n" id="c1">98.3%</div>
+      <p>of US payment complaints were answered on time.</p>
+      <div class="src" id="s1"></div>
+    </li>
+    <li>
+      <div class="n" id="c2">89.8%</div>
+      <p>of those answered on time and closed ended with an explanation only: no money back and no fix.</p>
+      <div class="src" id="s2"></div>
+    </li>
+    <li>
+      <div class="n" id="c3">5.37%</div>
+      <p>of closed complaints about domestic US money transfers got relief, even though <span id="c3b">99.33%</span> were answered on time.</p>
+      <div class="src" id="s3"></div>
+    </li>
+  </ol>
+
+  <p><strong>Was your complaint closed but not sorted?</strong> Tell us. You get a reference number and can see what happens to it.</p>
+  <a class="cta" href="app.html#voice">Flag "not fixed"</a>
+  <a class="cta alt" href="app.html">See the evidence</a>
+
+  <p class="note">All figures are from industry-wide complaints to the US Consumer Financial Protection Bureau
+  (Consumer Complaint Database, snapshot 2 Dec 2026), not from one firm's own records. The firm is a typical example
+  and is not named. The "Flag" page is a simulated prototype: nothing you enter leaves your browser.
+  <a href="https://github.com/Amoraba/lochf-final">Scripts and checks</a>.</p>
+</main>
+<script>
+// Numbers come from the same stored summary as the decision view; the text above is the fallback.
+fetch("summary.json").then(r => r.json()).then(S => {
+  const m = S.meta, h = S.headline, hf = S.hidden_figure, d = S.by_sub_product["Domestic (US) money transfer"];
+  const f = n => n.toLocaleString("en-US");
+  const base = `Source: CFPB complaints.csv, filter <code>${m.filter}</code>, ${m.period[0]} to ${m.period[1]}`;
+  document.getElementById("c1").textContent = h.timely_pct + "%";
+  document.getElementById("s1").innerHTML = `${base}. ${f(h.timely_yes)} of ${f(h.complaints)} complaints.`;
+  document.getElementById("c2").textContent = hf.pct_of_timely_closed_that_were_explanation_only + "%";
+  document.getElementById("s2").innerHTML = `${base}, timely = Yes, closed. ${f(hf.timely_and_explanation_only)} of ${f(hf.timely_and_closed)}.`;
+  document.getElementById("c3").textContent = d.relief_pct + "%";
+  document.getElementById("c3b").textContent = d.timely_pct + "%";
+  document.getElementById("s3").innerHTML = `${base}, Sub-product = Domestic (US) money transfer. ${f(d.closed)} closed complaints.`;
+}).catch(() => {});
+</script>
+</body>
+</html>
