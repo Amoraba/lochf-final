@@ -5,52 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fast is not the same as fixed</title>
 <style>
-  :root { --ink:#1d2330; --muted:#5b6474; --line:#dde1e8; --bg:#f6f7f9; --accent:#b4462f; }
+  :root { color-scheme:light; --surface-0:#f3f5f9; --surface-1:#fff; --line:#e3e7ee;
+          --text-primary:#191919; --text-secondary:#5f6672; --brand:#14213d; --brand-2:#1f3a68;
+          --series-1:#257de0; --series-2:#f47230; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme:dark; --surface-0:#111318; --surface-1:#1b1e25; --line:#2c313b;
+            --text-primary:#efefef; --text-secondary:#9ca3af; --brand:#0b1220; --brand-2:#16233d;
+            --series-1:#338ced; --series-2:#e76624; }
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width:720px; margin:0 auto; padding:24px 16px 40px; }
-  .who { color:var(--muted); font-size:.9rem; margin:0 0 6px; }
-  h1 { font-size:2rem; line-height:1.15; margin:0 0 12px; }
-  p { margin:0 0 12px; }
-  ol { list-style:none; padding:0; margin:20px 0; }
-  li { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
-  .n { font-size:2.2rem; font-weight:700; color:var(--accent); line-height:1; }
-  .src { font-size:.8rem; color:var(--muted); margin-top:8px; overflow-wrap:anywhere; }
-  .cta { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; padding:12px 18px; border-radius:8px; font-weight:600; margin:6px 8px 6px 0; }
-  .cta.alt { background:#fff; color:var(--ink); border:1px solid var(--line); }
-  .note { font-size:.85rem; color:var(--muted); border-top:1px solid var(--line); padding-top:12px; margin-top:24px; }
-  a { color:#1f4fa3; }
-  @media (max-width:480px) { h1 { font-size:1.6rem; } }
+  body { margin:0; font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text-primary); background:var(--surface-0); }
+  a { color:var(--series-1); }
+  .hero { background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; }
+  .hero .in { max-width:880px; margin:0 auto; padding:20px 16px 56px; }
+  .who { display:inline-block; font-size:.75rem; font-weight:600; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.14); margin-bottom:22px; }
+  h1 { font-size:2.6rem; line-height:1.08; letter-spacing:-.02em; margin:0 0 14px; }
+  h1 em { font-style:normal; color:#ffb48a; }
+  .lead { color:#d4dcec; max-width:620px; margin:0 0 22px; }
+  .cta { display:inline-block; background:var(--series-2); color:#fff; text-decoration:none; padding:13px 20px; border-radius:10px; font-weight:700; margin:4px 8px 4px 0; }
+  .cta.alt { background:transparent; border:1px solid rgba(255,255,255,.4); }
+  main { max-width:880px; margin:-32px auto 0; padding:0 16px 40px; }
+  .claims { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; list-style:none; padding:0; margin:0 0 24px; }
+  .claims li { background:var(--surface-1); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 1px 2px rgba(16,24,40,.06); display:flex; flex-direction:column; }
+  .n { font-size:2.6rem; font-weight:800; line-height:1; letter-spacing:-.02em; margin-bottom:8px; }
+  .claims p { margin:0 0 10px; flex:1; }
+  .src { font-size:.75rem; color:var(--text-secondary); border-top:1px dashed var(--line); padding-top:8px; overflow-wrap:anywhere; }
+  .src code { font-size:.72rem; }
+  .ask { background:var(--surface-1); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .ask h2 { margin:0 0 4px; font-size:1.2rem; } .ask p { margin:0; color:var(--text-secondary); }
+  .ask .cta { margin:0; }
+  .note { font-size:.82rem; color:var(--text-secondary); margin-top:22px; }
+  @media (max-width:720px) { .claims { grid-template-columns:1fr; } h1 { font-size:2rem; } }
 </style>
 </head>
 <body>
-<main>
-  <p class="who">For customers of a typical, unnamed US money-transfer firm</p>
-  <h1>Fast is not the same as fixed.</h1>
-  <p>When a payment goes wrong, a quick reply is not enough. We are proposing to measure our complaints team on whether
-  your problem was <strong>fixed</strong>, not only on how <strong>fast</strong> they answered. Our board decides.</p>
+<header class="hero"><div class="in">
+  <span class="who">For customers of a typical, unnamed US money-transfer firm</span>
+  <h1>Fast is not<br>the same as <em>fixed</em>.</h1>
+  <p class="lead">When a payment goes wrong, a quick reply is not enough. We are proposing to measure our complaints team on whether your problem was fixed, not only on how fast they answered. Our board decides.</p>
+  <a class="cta" href="app.html#voice">Flag "not fixed"</a>
+  <a class="cta alt" href="app.html">See the evidence</a>
+</div></header>
 
-  <ol>
+<main>
+  <ol class="claims">
     <li>
       <div class="n" id="c1">98.3%</div>
       <p>of US payment complaints were answered on time.</p>
       <div class="src" id="s1"></div>
     </li>
     <li>
-      <div class="n" id="c2">89.8%</div>
-      <p>of those answered on time and closed ended with an explanation only: no money back and no fix.</p>
+      <div class="n" id="c2" style="color:var(--series-2)">89.8%</div>
+      <p>of those answered on time and closed ended with an explanation only: no money back, no fix.</p>
       <div class="src" id="s2"></div>
     </li>
     <li>
-      <div class="n" id="c3">5.37%</div>
-      <p>of closed complaints about domestic US money transfers got relief, even though <span id="c3b">99.33%</span> were answered on time.</p>
+      <div class="n" id="c3" style="color:var(--series-2)">5.37%</div>
+      <p>of closed complaints about domestic US transfers got relief, though <span id="c3b">99.33%</span> were answered on time.</p>
       <div class="src" id="s3"></div>
     </li>
   </ol>
 
-  <p><strong>Was your complaint closed but not sorted?</strong> Tell us. You get a reference number and can see what happens to it.</p>
-  <a class="cta" href="app.html#voice">Flag "not fixed"</a>
-  <a class="cta alt" href="app.html">See the evidence</a>
+  <section class="ask">
+    <div><h2>Complaint closed, but not sorted?</h2><p>Flag it. You get a reference number and can see what happens to it.</p></div>
+    <a class="cta" href="app.html#voice">Flag "not fixed"</a>
+  </section>
 
   <p class="note">All figures are from industry-wide complaints to the US Consumer Financial Protection Bureau
   (Consumer Complaint Database, snapshot 2 Dec 2026), not from one firm's own records. The firm is a typical example

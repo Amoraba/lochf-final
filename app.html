@@ -5,150 +5,249 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decision view: timely or fixed?</title>
 <style>
-  :root { --ink:#1d2330; --muted:#5b6474; --line:#dde1e8; --bg:#f6f7f9; --card:#fff;
-          --accent:#b4462f; --ok:#2f6f4f; --bar:#c9cfd9; --sim:#fff4d6; }
+  :root {
+    color-scheme: light;
+    --surface-0:#f3f5f9; --surface-1:#ffffff; --line:#e3e7ee;
+    --text-primary:#191919; --text-secondary:#5f6672;
+    --brand:#14213d; --brand-2:#1f3a68;
+    --series-1:#257de0;   /* relief / fixed */
+    --series-2:#f47230;   /* explanation only */
+    --track:#e8ecf2; --sim-bg:#fff6dc; --sim-line:#efc95a;
+    --good:#0a7d2c; --warn:#a15c00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark;
+      --surface-0:#111318; --surface-1:#1b1e25; --line:#2c313b;
+      --text-primary:#efefef; --text-secondary:#9ca3af;
+      --brand:#0b1220; --brand-2:#16233d;
+      --series-1:#338ced; --series-2:#e76624;
+      --track:#2a2f39; --sim-bg:#3a3015; --sim-line:#7d6420;
+      --good:#3cc46a; --warn:#e0a03a; }
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width:880px; margin:0 auto; padding:16px; }
-  header { padding:8px 0 4px; }
-  h1 { font-size:1.5rem; line-height:1.25; margin:0 0 6px; }
-  h2 { font-size:1.15rem; margin:0 0 8px; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--text-primary); background:var(--surface-0); }
+  a { color:var(--series-1); }
+
+  /* header band */
+  .band { background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; }
+  .band .in { max-width:960px; margin:0 auto; padding:14px 16px 28px; }
+  .topnav { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:.85rem; margin-bottom:18px; }
+  .topnav a { color:#cfd8ea; text-decoration:none; }
+  .pill { display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.02em; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.14); color:#fff; }
+  .band h1 { font-size:1.75rem; line-height:1.2; margin:0 0 8px; max-width:720px; }
+  .band p { margin:0; color:#cfd8ea; max-width:720px; font-size:.95rem; }
+
+  main { max-width:960px; margin:-14px auto 0; padding:0 16px 32px; }
+  .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:14px; }
+  .card { background:var(--surface-1); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 1px 2px rgba(16,24,40,.05); }
+  .span-12 { grid-column:span 12; } .span-7 { grid-column:span 7; } .span-5 { grid-column:span 5; } .span-6 { grid-column:span 6; }
+  .eyebrow { font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--text-secondary); margin:0 0 6px; }
+  h2 { font-size:1.15rem; margin:0 0 10px; }
   p { margin:0 0 10px; }
-  .muted { color:var(--muted); font-size:.9rem; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:14px 0; }
-  .owner { border-left:4px solid var(--ink); }
-  .big { font-size:3rem; font-weight:700; color:var(--accent); line-height:1; margin:6px 0; }
-  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .pair .n { font-size:2rem; font-weight:700; }
-  .src { font-size:.8rem; color:var(--muted); background:var(--bg); border-radius:6px; padding:8px 10px; margin-top:10px; overflow-wrap:anywhere; }
-  .src code { font-size:.78rem; }
+  .muted { color:var(--text-secondary); font-size:.9rem; }
+
+  /* decision card */
+  .decision dl { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0 0 12px; }
+  .decision dt { font-weight:600; color:var(--text-secondary); font-size:.9rem; }
+  .decision dd { margin:0; }
+  .verdict { border-left:4px solid var(--series-1); padding:8px 12px; background:var(--surface-0); border-radius:0 8px 8px 0; }
+
+  /* hero */
+  .hero-num { font-size:4rem; font-weight:800; line-height:1; letter-spacing:-.02em; margin:6px 0 4px; }
+  .seg { display:flex; gap:2px; height:28px; margin:14px 0 8px; }
+  .seg div { border-radius:4px; display:flex; align-items:center; padding:0 8px; font-size:.8rem; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:.85rem; color:var(--text-secondary); }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+
+  /* stat tiles */
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .tile { background:var(--surface-0); border-radius:10px; padding:12px; }
+  .tile .n { font-size:2rem; font-weight:800; line-height:1.1; }
+  .meter { height:8px; border-radius:999px; background:var(--track); margin-top:8px; overflow:hidden; }
+  .meter span { display:block; height:100%; border-radius:999px; }
+
+  /* source chip */
+  .src { font-size:.78rem; color:var(--text-secondary); border-top:1px dashed var(--line); padding-top:10px; margin-top:12px; overflow-wrap:anywhere; }
+  .src code { font-size:.75rem; background:var(--surface-0); padding:1px 4px; border-radius:4px; }
+
+  /* year columns */
+  .cols { display:flex; align-items:flex-end; gap:6px; height:170px; padding:8px 0 0; border-bottom:1px solid var(--line); position:relative; }
+  .col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; position:relative; cursor:default; }
+  .col .v { font-size:.72rem; color:var(--text-secondary); margin-bottom:3px; }
+  .col .b { width:70%; max-width:24px; background:var(--series-1); border-radius:4px 4px 0 0; }
+  .col.low .b { background:var(--series-2); }
+  .col.low .v { color:var(--text-primary); font-weight:700; }
+  .xlab { display:flex; gap:6px; }
+  .xlab span { flex:1; text-align:center; font-size:.72rem; color:var(--text-secondary); padding-top:4px; }
+  .tip { position:absolute; pointer-events:none; background:var(--text-primary); color:var(--surface-1); font-size:.78rem; padding:6px 8px; border-radius:6px; white-space:nowrap; transform:translate(-50%,-100%); display:none; z-index:2; }
+
+  /* breakdown */
+  .tabs { display:inline-flex; flex-wrap:wrap; gap:4px; background:var(--surface-0); padding:4px; border-radius:10px; margin-bottom:12px; }
+  .tabs button { border:0; background:transparent; color:var(--text-secondary); font:inherit; font-size:.85rem; font-weight:600; padding:6px 12px; border-radius:7px; cursor:pointer; }
+  .tabs button[aria-pressed="true"] { background:var(--surface-1); color:var(--text-primary); box-shadow:0 1px 2px rgba(16,24,40,.12); }
   table { width:100%; border-collapse:collapse; font-size:.9rem; }
-  th, td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-weight:600; color:var(--muted); font-size:.8rem; }
-  td.num { text-align:right; white-space:nowrap; }
-  .barcell { width:34%; }
-  .bar { height:10px; background:var(--bar); border-radius:5px; position:relative; }
-  .bar span { position:absolute; left:0; top:0; bottom:0; background:var(--ok); border-radius:5px; }
-  .withheld { color:var(--muted); font-style:italic; }
-  select, input, textarea, button { font:inherit; }
-  select, input, textarea { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
-  label { display:block; font-weight:600; margin:10px 0 4px; font-size:.95rem; }
-  button { margin-top:12px; padding:10px 16px; border:0; border-radius:6px; background:var(--ink); color:#fff; cursor:pointer; }
-  button.secondary { background:#fff; color:var(--ink); border:1px solid var(--line); margin-top:6px; padding:6px 10px; font-size:.85rem; }
-  .sim { background:var(--sim); border:1px solid #e8c766; border-radius:6px; padding:8px 10px; font-size:.9rem; margin-bottom:10px; }
-  .ref { font-family:ui-monospace,Menlo,monospace; font-weight:700; }
-  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-  .tabs button { margin:0; padding:6px 10px; background:#fff; color:var(--ink); border:1px solid var(--line); font-size:.85rem; }
-  .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; }
-  ul { padding-left:20px; margin:0; }
-  li { margin-bottom:6px; }
-  footer { padding:16px 0 32px; }
-  a { color:#1f4fa3; }
-  @media (max-width:560px) {
-    .pair { grid-template-columns:1fr; }
-    .big { font-size:2.5rem; }
+  th, td { text-align:left; padding:8px 4px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font-weight:600; color:var(--text-secondary); font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; }
+  td.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .barcell { width:30%; }
+  .rbar { height:8px; border-radius:999px; background:var(--track); }
+  .rbar span { display:block; height:100%; border-radius:999px; background:var(--series-1); }
+  .withheld { color:var(--text-secondary); font-style:italic; }
+
+  /* voice route */
+  .sim { background:var(--sim-bg); border:1px solid var(--sim-line); border-radius:10px; padding:10px 12px; font-size:.88rem; margin-bottom:14px; }
+  .steps { display:flex; gap:8px; margin:0 0 14px; padding:0; list-style:none; counter-reset:s; }
+  .steps li { flex:1; font-size:.8rem; color:var(--text-secondary); padding:8px 10px; border-radius:8px; background:var(--surface-0); }
+  .steps li b { display:block; color:var(--text-primary); font-size:.85rem; }
+  label { display:block; font-weight:600; margin:10px 0 4px; font-size:.92rem; }
+  select, textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--surface-1); color:var(--text-primary); font:inherit; }
+  .btn { margin-top:12px; padding:11px 18px; border:0; border-radius:8px; background:var(--series-1); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--text-primary); border:1px solid var(--line); margin:0; padding:6px 10px; font-size:.8rem; font-weight:600; }
+  .flag { border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px; }
+  .flag .top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .ref { font-family:ui-monospace,Menlo,monospace; font-weight:700; white-space:nowrap; }
+  .status { font-size:.78rem; font-weight:700; padding:3px 9px; border-radius:999px; }
+  .status.open { color:var(--warn); background:color-mix(in srgb,var(--warn) 14%,transparent); }
+  .status.done { color:var(--good); background:color-mix(in srgb,var(--good) 14%,transparent); }
+  .who { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px; }
+  .who div { background:var(--surface-0); border-radius:10px; padding:12px; font-size:.88rem; }
+  .who b { display:block; margin-bottom:2px; }
+  .ok-msg { color:var(--good); font-weight:600; }
+
+  ul.limits { padding-left:18px; margin:0; } ul.limits li { margin-bottom:6px; }
+  footer { max-width:960px; margin:0 auto; padding:0 16px 32px; font-size:.82rem; color:var(--text-secondary); }
+
+  @media (max-width:760px) {
+    .span-7, .span-5, .span-6 { grid-column:span 12; }
+    .band h1 { font-size:1.4rem; }
+    .hero-num { font-size:3.2rem; }
     .barcell { display:none; }
-    th, td { padding:6px 2px; }
+    .tiles, .who { grid-template-columns:1fr; }
+    .steps { flex-direction:column; }
+    .col .v { font-size:.62rem; }
   }
 </style>
 </head>
 <body>
-<main>
-<header>
-  <p class="muted"><a href="index.html">← Landing page</a></p>
-  <h1>Should the complaints team be measured on <em>fixing</em> problems instead of answering <em>fast</em>?</h1>
-  <p class="muted">Decision view for the Chief Product Officer of a typical, unnamed US money-transfer firm.
-  Every number below comes from US industry complaints to the CFPB, not from a real firm's own records.</p>
-</header>
+<div class="band"><div class="in">
+  <div class="topnav"><a href="index.html">← Landing page</a><span class="pill">Decision view · CPO</span></div>
+  <h1>Should the complaints team be measured on fixing problems, not answering fast?</h1>
+  <p>For the Chief Product Officer of a typical, unnamed US money-transfer firm. All numbers are US industry complaints to the CFPB, not one firm's records.</p>
+</div></div>
 
-<section class="card owner" aria-labelledby="dec">
-  <h2 id="dec">The decision</h2>
-  <p><strong>Proposal:</strong> replace the complaints team's "timely response" target with a resolution target.</p>
-  <p><strong>Who decides:</strong> the board approves or refuses. The CPO proposes. This page informs that decision; it does not make it.</p>
-  <p id="answer"><strong>What the data says:</strong> loading…</p>
-</section>
+<main class="grid">
+  <section class="card span-7 decision" aria-labelledby="dec">
+    <p class="eyebrow">The decision</p>
+    <h2 id="dec">Replace the "timely response" target with a resolution target</h2>
+    <dl>
+      <dt>Proposes</dt><dd>Chief Product Officer</dd>
+      <dt>Decides</dt><dd>The board: approve or refuse. This page informs; a person decides.</dd>
+    </dl>
+    <div class="verdict" id="answer">Loading…</div>
+  </section>
 
-<section class="card" aria-labelledby="hidden">
-  <h2 id="hidden">The figure the current target hides</h2>
-  <p>Of payment complaints answered <strong>on time</strong> and closed, the share where the customer got an
-  <strong>explanation only</strong> (no money back, no fix):</p>
-  <div class="big" id="hf-pct">…</div>
-  <p id="hf-detail"></p>
-  <div class="src" id="hf-src"></div>
-</section>
+  <section class="card span-5" aria-labelledby="now">
+    <p class="eyebrow">Today vs proposed</p>
+    <h2 id="now">What gets measured</h2>
+    <div class="tiles">
+      <div class="tile"><div class="muted">Today: answered on time</div><div class="n" id="m-timely">…</div>
+        <div class="meter"><span id="m-timely-bar" style="background:var(--text-secondary)"></span></div><div class="muted" id="m-timely-d"></div></div>
+      <div class="tile"><div class="muted">Proposed: got relief</div><div class="n" id="m-relief">…</div>
+        <div class="meter"><span id="m-relief-bar" style="background:var(--series-1)"></span></div><div class="muted" id="m-relief-d"></div></div>
+    </div>
+    <div class="src" id="m-src"></div>
+  </section>
 
-<section class="card" aria-labelledby="now">
-  <h2 id="now">What we measure today vs what we propose</h2>
-  <div class="pair">
-    <div><div class="muted">Today: answered on time</div><div class="n" id="m-timely">…</div><div class="muted" id="m-timely-d"></div></div>
-    <div><div class="muted">Proposed: got relief (money or a fix)</div><div class="n" id="m-relief">…</div><div class="muted" id="m-relief-d"></div></div>
-  </div>
-  <div class="src" id="m-src"></div>
-</section>
+  <section class="card span-12" aria-labelledby="hidden">
+    <p class="eyebrow">The figure the current target hides</p>
+    <h2 id="hidden">Timely, but not fixed</h2>
+    <p>Of complaints answered <strong>on time</strong> and closed, the share where the customer got an <strong>explanation only</strong>: no money back, no fix.</p>
+    <div class="hero-num" id="hf-pct" style="color:var(--series-2)">…</div>
+    <div class="muted" id="hf-detail"></div>
+    <div class="seg" id="hf-seg" role="img"></div>
+    <div class="legend"><span><i style="background:var(--series-2)"></i>Explanation only</span><span><i style="background:var(--series-1)"></i>Relief (money or a fix)</span></div>
+    <div class="src" id="hf-src"></div>
+  </section>
 
-<section class="card" aria-labelledby="bd">
-  <h2 id="bd">Where it is worst</h2>
-  <div class="tabs" role="group" aria-label="Break down by">
-    <button data-k="by_sub_product" aria-pressed="true">Product</button>
-    <button data-k="by_issue" aria-pressed="false">Issue</button>
-    <button data-k="by_year" aria-pressed="false">Year</button>
-    <button data-k="by_channel" aria-pressed="false">Channel</button>
-    <button data-k="by_tag" aria-pressed="false">Customer group</button>
-  </div>
-  <table>
-    <thead><tr><th>Group</th><th class="num">Complaints</th><th class="num">On time</th><th class="num">Relief</th><th class="barcell">Relief (bar)</th></tr></thead>
-    <tbody id="bd-body"></tbody>
-  </table>
-  <div class="src" id="bd-src"></div>
-</section>
+  <section class="card span-12" aria-labelledby="yr">
+    <p class="eyebrow">Only scale shows this</p>
+    <h2 id="yr">Relief rate by year</h2>
+    <p class="muted">% of closed payment complaints that got relief. 2025 drops to <strong id="y25">…</strong> as one firm's complaints surged; a yearly total would hide it.</p>
+    <div style="position:relative">
+      <div class="cols" id="cols"></div>
+      <div class="xlab" id="xlab"></div>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="src" id="yr-src"></div>
+  </section>
 
-<section class="card" id="voice" aria-labelledby="vr">
-  <h2 id="vr">Customers: tell us your problem was not fixed</h2>
-  <div class="sim"><strong>Simulated.</strong> This is a prototype. What you enter is stored only in this browser
-  (localStorage). Nothing is sent anywhere, and no real firm sees it.</div>
-  <p>If your complaint was closed but your money or problem was not sorted, flag it here. You get a reference
-  number and can see its status below.</p>
-  <form id="flag-form">
-    <label for="f-what">What went wrong?</label>
-    <select id="f-what" required>
-      <option value="">Choose one</option>
-      <option>Money sent but not received</option>
-      <option>Fraud or scam</option>
-      <option>Unauthorised transaction</option>
-      <option>Money not available when promised</option>
-      <option>Fees or exchange rate</option>
-      <option>Other</option>
-    </select>
-    <label for="f-text">What still needs fixing? <span class="muted">(do not include names, account or card numbers)</span></label>
-    <textarea id="f-text" rows="3" maxlength="400" required></textarea>
-    <button type="submit">Flag "not fixed"</button>
-  </form>
-  <p id="f-msg" role="status" aria-live="polite"></p>
+  <section class="card span-12" aria-labelledby="bd">
+    <p class="eyebrow">Where it is worst</p>
+    <h2 id="bd">Breakdown</h2>
+    <div class="tabs" role="group" aria-label="Break down by">
+      <button data-k="by_sub_product" aria-pressed="true">Product</button>
+      <button data-k="by_issue" aria-pressed="false">Issue</button>
+      <button data-k="by_channel" aria-pressed="false">Channel</button>
+      <button data-k="by_tag" aria-pressed="false">Customer group</button>
+    </div>
+    <table>
+      <thead><tr><th>Group</th><th class="num">Complaints</th><th class="num">On time</th><th class="num">Relief</th><th class="barcell">Relief</th></tr></thead>
+      <tbody id="bd-body"></tbody>
+    </table>
+    <div class="src" id="bd-src"></div>
+  </section>
 
-  <h2 style="margin-top:18px">Your flags</h2>
-  <div id="mine"><p class="muted">None yet.</p></div>
+  <section class="card span-12" id="voice" aria-labelledby="vr">
+    <p class="eyebrow">Voice route · for customers</p>
+    <h2 id="vr">Your complaint was closed, but not fixed? Tell us.</h2>
+    <div class="sim"><strong>Simulated prototype.</strong> What you enter stays in this browser only (localStorage). Nothing is sent anywhere and no real firm sees it.</div>
+    <ol class="steps">
+      <li><b>1. Flag it</b>Say what still needs fixing</li>
+      <li><b>2. Get a reference</b>Keep it to track your flag</li>
+      <li><b>3. See the status</b>A team lead must review it</li>
+    </ol>
+    <div class="grid">
+      <form id="flag-form" class="span-6">
+        <label for="f-what">What went wrong?</label>
+        <select id="f-what" required>
+          <option value="">Choose one</option>
+          <option>Money sent but not received</option>
+          <option>Fraud or scam</option>
+          <option>Unauthorised transaction</option>
+          <option>Money not available when promised</option>
+          <option>Fees or exchange rate</option>
+          <option>Other</option>
+        </select>
+        <label for="f-text">What still needs fixing? <span class="muted">(no names, account or card numbers)</span></label>
+        <textarea id="f-text" rows="3" maxlength="400" required></textarea>
+        <button class="btn" type="submit">Flag "not fixed"</button>
+        <p id="f-msg" role="status" aria-live="polite" style="margin-top:10px"></p>
+      </form>
+      <div class="span-6">
+        <label>Your flags</label>
+        <div id="mine"><p class="muted">None yet.</p></div>
+      </div>
+    </div>
+    <label style="margin-top:16px">Who else sees a flag</label>
+    <div class="who">
+      <div><b>Complaints team lead</b>Sees each flag and must reopen and review the case.</div>
+      <div><b>CPO and board</b>See only the count, and only at 3 or more flags, so no customer can be singled out.<br><span id="staff" class="muted"></span></div>
+    </div>
+  </section>
 
-  <h2 style="margin-top:18px">Who else sees a flag</h2>
-  <ul>
-    <li><strong>Complaints team lead</strong> sees each flag, so a person must reopen and review the case.</li>
-    <li><strong>CPO and board</strong> see only the count, and only once there are 3 or more flags, so no single customer can be singled out.</li>
-  </ul>
-  <div class="src" id="staff"></div>
-</section>
-
-<section class="card" aria-labelledby="cant">
-  <h2 id="cant">What this data cannot tell you</h2>
-  <ul>
-    <li>Whether a problem was truly fixed. "Relief" is the company's own coding; an explanation can be the right answer.</li>
-    <li>Customer satisfaction, or how long a fix took. Neither is in the data.</li>
-    <li>Why people complained. One firm's January 2025 surge lines up with a regulator's order, but the data has no "reason for filing".</li>
-    <li>What front-line agents think. Staff do not appear anywhere in this data.</li>
-    <li>Our own firm's figures. These are industry complaints to the regulator, not one firm's internal cases.</li>
-  </ul>
-</section>
-
-<footer class="muted" id="foot"></footer>
+  <section class="card span-12" aria-labelledby="cant">
+    <p class="eyebrow">Limits</p>
+    <h2 id="cant">What this data cannot tell you</h2>
+    <ul class="limits">
+      <li>Whether a problem was truly fixed. "Relief" is the company's own coding; an explanation can be the right answer.</li>
+      <li>Customer satisfaction, or how long a fix took. Neither is in the data.</li>
+      <li>Why people complained. The data has no "reason for filing".</li>
+      <li>What front-line agents think. Staff do not appear in this data.</li>
+      <li>Our own firm's figures. These are industry complaints to the regulator, not one firm's internal cases.</li>
+    </ul>
+  </section>
 </main>
+<footer id="foot"></footer>
 
 <script>
 const fmt = n => n == null ? "–" : n.toLocaleString("en-US");
@@ -158,47 +257,72 @@ let S;
 
 function srcLine(extraFilter) {
   const m = S.meta;
-  return `<strong>Source:</strong> ${m.source}, <code>${m.file}</code> (${fmt(m.rows_in_file)} rows, SHA-256 ${m.source_sha256.slice(0,8)}…). ` +
-         `<strong>Filter:</strong> <code>${extraFilter || m.filter}</code>. ` +
-         `<strong>Period:</strong> ${m.period[0]} to ${m.period[1]}. ` +
-         `Computed once by <code>${m.script}</code> into <a href="summary.json">summary.json</a>; this page reads only that file.`;
+  return `<strong>Source:</strong> ${m.source}, <code>${m.file}</code> (${fmt(m.rows_in_file)} rows, SHA-256 ${m.source_sha256.slice(0,8)}…) · ` +
+         `<strong>Filter:</strong> <code>${extraFilter || m.filter}</code> · ` +
+         `<strong>Period:</strong> ${m.period[0]} to ${m.period[1]} · ` +
+         `computed once by <code>${m.script}</code> into <a href="summary.json">summary.json</a>; this page reads only that file.`;
 }
 
 function render() {
   const h = S.headline, hf = S.hidden_figure;
-  $("answer").innerHTML = `<strong>What the data says:</strong> the current target is met ${pct(h.timely_pct)} of the time, ` +
-    `yet only ${pct(h.relief_pct_of_closed)} of closed complaints got relief. "On time" does not tell the board whether customers were helped, ` +
-    `so the evidence supports measuring resolution. The board decides.`;
+  $("answer").innerHTML = `The current target is met <strong>${pct(h.timely_pct)}</strong> of the time, yet only <strong>${pct(h.relief_pct_of_closed)}</strong> ` +
+    `of closed complaints got relief. "On time" does not show whether customers were helped, so the evidence supports measuring resolution.`;
 
-  $("hf-pct").textContent = pct(hf.pct_of_timely_closed_that_were_explanation_only);
-  $("hf-detail").textContent = `${fmt(hf.timely_and_explanation_only)} of ${fmt(hf.timely_and_closed)} complaints: "${hf.label}".`;
+  const exp = hf.timely_and_explanation_only, tot = hf.timely_and_closed, rel = tot - exp;
+  const pe = hf.pct_of_timely_closed_that_were_explanation_only, pr = +(100 - pe).toFixed(1);
+  $("hf-pct").textContent = pct(pe);
+  $("hf-detail").textContent = `${fmt(exp)} of ${fmt(tot)} complaints answered on time and closed.`;
+  $("hf-seg").innerHTML = `<div style="flex:${exp};background:var(--series-2)" title="Explanation only: ${fmt(exp)} (${pe}%)">${pe}%</div>` +
+                          `<div style="flex:${rel};background:var(--series-1)" title="Relief: ${fmt(rel)} (${pr}%)">${pr}%</div>`;
+  $("hf-seg").setAttribute("aria-label", `Explanation only ${fmt(exp)} (${pe}%); relief ${fmt(rel)} (${pr}%)`);
   $("hf-src").innerHTML = srcLine(hf.filter);
 
   $("m-timely").textContent = pct(h.timely_pct);
-  $("m-timely-d").textContent = `${fmt(h.timely_yes)} of ${fmt(h.complaints)} complaints`;
+  $("m-timely-bar").style.width = h.timely_pct + "%";
+  $("m-timely-d").textContent = `${fmt(h.timely_yes)} of ${fmt(h.complaints)}`;
   $("m-relief").textContent = pct(h.relief_pct_of_closed);
-  $("m-relief-d").textContent = `${fmt(h.relief)} of ${fmt(h.closed)} closed complaints`;
-  $("m-src").innerHTML = srcLine() + ` Relief = ${S.meta.relief_codes.join(", ")}. "In progress" (${fmt(h.outcomes["In progress"])}) and "Untimely response" (${fmt(h.outcomes["Untimely response"])}) are not outcomes, so the relief base is closed complaints.`;
+  $("m-relief-bar").style.width = h.relief_pct_of_closed + "%";
+  $("m-relief-d").textContent = `${fmt(h.relief)} of ${fmt(h.closed)} closed`;
+  $("m-src").innerHTML = srcLine() + ` · Relief = monetary or non-monetary relief. "In progress" and "Untimely response" are not outcomes.`;
 
+  renderYears();
   showBreakdown("by_sub_product");
   $("foot").innerHTML = `${S.meta.privacy_rule} Summary generated ${S.meta.generated_utc} UTC. ` +
     `<a href="https://github.com/Amoraba/lochf-final">Repository, scripts and checks</a>.`;
 }
 
-const LABELS = { by_sub_product:"Sub-product", by_issue:"Issue", by_year:"Year (date received)", by_channel:"Submitted via", by_tag:"Tags" };
+function renderYears() {
+  const ys = Object.entries(S.by_year).filter(([, r]) => !r.suppressed).sort((a, b) => a[0].localeCompare(b[0]));
+  const max = Math.max(...ys.map(([, r]) => r.relief_pct));
+  const low = Math.min(...ys.map(([, r]) => r.relief_pct));
+  $("y25").textContent = pct(S.by_year["2025"].relief_pct);
+  $("cols").innerHTML = ys.map(([y, r]) =>
+    `<div class="col${r.relief_pct === low ? " low" : ""}" tabindex="0" data-t="${y}: relief ${r.relief_pct}% of ${fmt(r.closed)} closed · on time ${r.timely_pct}%">` +
+    `<span class="v">${r.relief_pct.toFixed(1)}</span><div class="b" style="height:${r.relief_pct / max * 85}%"></div></div>`).join("");
+  $("xlab").innerHTML = ys.map(([y]) => `<span>'${y.slice(2)}</span>`).join("");
+  const tip = $("tip");
+  const show = e => { const c = e.target.closest(".col"); if (!c) return;
+    tip.textContent = c.dataset.t; tip.style.display = "block";
+    tip.style.left = (c.offsetLeft + c.offsetWidth / 2) + "px"; tip.style.top = "0px"; };
+  const hide = () => tip.style.display = "none";
+  $("cols").addEventListener("mouseover", show); $("cols").addEventListener("focusin", show);
+  $("cols").addEventListener("mouseleave", hide); $("cols").addEventListener("focusout", hide);
+  $("yr-src").innerHTML = srcLine() + ` · Grouped by year of <code>Date received</code>; 2017 starts 24 April (current product label).`;
+}
+
+const LABELS = { by_sub_product:"Sub-product", by_issue:"Issue", by_channel:"Submitted via", by_tag:"Tags" };
 
 function showBreakdown(k) {
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
   let rows = Object.entries(S[k]);
-  if (k === "by_year") rows.sort((a, b) => a[0].localeCompare(b[0]));
   if (k === "by_issue") rows = rows.slice(0, 10);
   const max = Math.max(...rows.map(([, r]) => r.relief_pct || 0));
   $("bd-body").innerHTML = rows.map(([name, r]) => r.suppressed
     ? `<tr><td>${name}</td><td colspan="4" class="withheld">Withheld: fewer than 3 complaints</td></tr>`
-    : `<tr><td>${name}</td><td class="num">${fmt(r.complaints)}</td><td class="num">${pct(r.timely_pct)}</td>` +
-      `<td class="num">${r.relief_pct == null ? '<span class="withheld">withheld</span>' : pct(r.relief_pct)}</td>` +
-      `<td class="barcell"><div class="bar"><span style="width:${(r.relief_pct || 0) / max * 100}%"></span></div></td></tr>`).join("");
-  $("bd-src").innerHTML = srcLine() + ` Grouped by <code>${LABELS[k]}</code>.` +
+    : `<tr title="${name}: relief ${r.relief_pct}% of ${fmt(r.closed)} closed"><td>${name}</td><td class="num">${fmt(r.complaints)}</td><td class="num">${pct(r.timely_pct)}</td>` +
+      `<td class="num"><strong>${r.relief_pct == null ? '<span class="withheld">withheld</span>' : pct(r.relief_pct)}</strong></td>` +
+      `<td class="barcell"><div class="rbar"><span style="width:${(r.relief_pct || 0) / max * 100}%"></span></div></td></tr>`).join("");
+  $("bd-src").innerHTML = srcLine() + ` · Grouped by <code>${LABELS[k]}</code>.` +
     (k === "by_issue" ? " Top 10 issues by volume." : "") +
     (k === "by_tag" ? " Tags are self-reported, so tagged groups are a lower bound." : "") +
     " On time = % of all complaints; relief = % of closed complaints.";
@@ -212,15 +336,16 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;
 
 function renderFlags() {
   const flags = load();
-  $("mine").innerHTML = flags.length ? `<table><thead><tr><th>Reference</th><th>What went wrong</th><th>Status</th><th></th></tr></thead><tbody>` +
-    flags.map((f, i) => `<tr><td class="ref">${f.ref}</td><td>${esc(f.what)}<br><span class="muted">${esc(f.text)}</span></td>` +
-      `<td>${f.status}<br><span class="muted">${new Date(f.at).toLocaleString()}</span></td>` +
-      `<td><button class="secondary" data-i="${i}">Team lead: mark reviewed</button></td></tr>`).join("") + `</tbody></table>` +
-    `<p class="muted">The "mark reviewed" button stands in for the team lead's screen, so you can see the status change.</p>`
-    : `<p class="muted">None yet.</p>`;
+  $("mine").innerHTML = flags.length ? flags.map((f, i) => {
+    const done = f.status.startsWith("Reviewed");
+    return `<div class="flag"><div class="top"><span class="ref">${f.ref}</span>` +
+      `<span class="status ${done ? "done" : "open"}">${done ? "✓ " : "● "}${f.status}</span></div>` +
+      `<div style="margin-top:6px">${esc(f.what)}</div><div class="muted">${esc(f.text)}</div>` +
+      `<div class="muted" style="font-size:.78rem;margin:4px 0 8px">Updated ${new Date(f.at).toLocaleString()}</div>` +
+      (done ? "" : `<button class="btn ghost" data-i="${i}">Simulate team lead: mark reviewed</button>`) + `</div>`;
+  }).join("") : `<p class="muted">None yet. Flags you raise appear here with their status.</p>`;
   const n = flags.length;
-  $("staff").innerHTML = `<strong>CPO / board view (simulated):</strong> ` +
-    (n >= 3 ? `${n} customers flagged "not fixed".` : `withheld: fewer than 3 flags (${n === 0 ? "none" : "too few to show"}).`);
+  $("staff").textContent = "Simulated count now: " + (n >= 3 ? `${n} flags.` : "withheld (fewer than 3).");
 }
 
 $("flag-form").addEventListener("submit", e => {
@@ -229,7 +354,7 @@ $("flag-form").addEventListener("submit", e => {
   const ref = "NF-" + Date.now().toString(36).toUpperCase().slice(-6);
   flags.push({ ref, what: $("f-what").value, text: $("f-text").value.trim(), status: "Open: waiting for team lead", at: Date.now() });
   save(flags);
-  $("f-msg").innerHTML = `Flagged. Your reference is <span class="ref">${ref}</span>. Its status is shown below.`;
+  $("f-msg").innerHTML = `<span class="ok-msg">✓ Flagged.</span> Your reference is <span class="ref">${ref}</span>.`;
   e.target.reset();
   renderFlags();
 });
@@ -238,7 +363,7 @@ $("mine").addEventListener("click", e => {
   const i = e.target.dataset.i;
   if (i === undefined) return;
   const flags = load();
-  flags[i].status = "Reviewed: case reopened by team lead";
+  flags[i].status = "Reviewed: case reopened";
   flags[i].at = Date.now();
   save(flags);
   renderFlags();
