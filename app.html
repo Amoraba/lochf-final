@@ -132,7 +132,7 @@
 <div class="band"><div class="in">
   <div class="topnav"><a href="index.html">← Landing page</a><span class="pill">Decision view · CPO</span></div>
   <h1>Should the complaints team be measured on fixing problems, not answering fast?</h1>
-  <p>For the Chief Product Officer of a typical, unnamed US money-transfer firm. All numbers are US industry complaints to the CFPB, not one firm's records.</p>
+  <p>For the Chief Product Officer of a mid-sized US payments app (<strong>typical and unnamed</strong>, not a real firm). All numbers are CFPB complaints across many US firms, not this firm's own record.</p>
 </div></div>
 
 <main class="grid">
@@ -141,7 +141,11 @@
     <h2 id="dec">Replace the "timely response" target with a resolution target</h2>
     <dl>
       <dt>Proposes</dt><dd>Chief Product Officer</dd>
+      <dt>Implements</dt><dd>Head of Customer Operations, who owns agents' targets and runs a monthly audit</dd>
       <dt>Decides</dt><dd>The board: approve or refuse. This page informs; a person decides.</dd>
+      <dt>New measure</dt><dd>Share of closed complaints the customer does <em>not</em> flag "not fixed" (the voice route below)</dd>
+      <dt>Anti-gaming</dt><dd>The audit samples explanation-only closes (was relief owed?) and relief closes (was it owed at all?)</dd>
+      <dt>Would reverse it</dt><dd>If the audit finds most explanation-only closes were correct, keep the timely target</dd>
     </dl>
     <div class="verdict" id="answer">Loading…</div>
   </section>
@@ -161,11 +165,12 @@
   <section class="card span-12" aria-labelledby="hidden">
     <p class="eyebrow">The figure the current target hides</p>
     <h2 id="hidden">Timely, but not fixed</h2>
-    <p>Of complaints answered <strong>on time</strong> and closed, the share where the customer got an <strong>explanation only</strong>: no money back, no fix.</p>
+    <p>Of complaints answered <strong>on time</strong> and closed, the share where the customer got an <strong>explanation only</strong>: no money back, no fix. In a typical firm the board and CPO see only "98.3% on time" on the complaints dashboard, and customers see only that they got a reply, so the figure is hidden from both. This page shows it to the CPO and board; the <a href="index.html">landing page</a> shows it to customers.</p>
     <div class="hero-num" id="hf-pct" style="color:var(--series-2)">…</div>
     <div class="muted" id="hf-detail"></div>
     <div class="seg" id="hf-seg" role="img"></div>
     <div class="legend"><span><i style="background:var(--series-2)"></i>Explanation only</span><span><i style="background:var(--series-1)"></i>Relief (money or a fix)</span></div>
+    <p class="muted" style="margin-top:8px">Checked: leaving out complaints received in the last 60 days (some may still be in progress; 6,168 rows) gives 89.9%, so recent cases do not drive the figure.</p>
     <div class="src" id="hf-src"></div>
   </section>
 
@@ -206,6 +211,7 @@
       <li><b>2. Get a reference</b>Keep it to track your flag</li>
       <li><b>3. See the status</b>A Tier 2 person must review it</li>
     </ol>
+    <p class="muted" style="font-size:1.05rem">Written in plain language, with large text. In the data, 9,963 closed payment complaints carry the "Older American" tag (see Customer group above). Some older customers may find web forms harder or prefer the phone: if you call us, quote your reference number and the Tier 2 person sees the same flag.</p>
     <div class="grid">
       <form id="flag-form" class="span-6">
         <label for="f-what">What went wrong?</label>
@@ -231,7 +237,7 @@
     <label style="margin-top:16px">Who else sees a flag</label>
     <div class="who">
       <div><b>Tier 2 support (a person)</b>Sees each flag, must review every case and, if the firm made a mistake, compensate the customer.</div>
-      <div><b>CPO and board</b>See only the count, and only at 3 or more flags, so no customer can be singled out.<br><span id="staff" class="muted"></span></div>
+      <div><b>Complaints lead and CPO</b>See only the count of flags, and only at 3 or more, so no customer can be singled out. They use it to spot patterns and to track the new measure.<br><span id="staff" class="muted"></span></div>
     </div>
   </section>
 
@@ -239,8 +245,8 @@
     <p class="eyebrow">Limits</p>
     <h2 id="cant">What this data cannot tell you</h2>
     <ul class="limits">
-      <li>Whether a problem was truly fixed. "Relief" is the company's own coding; an explanation can be the right answer.</li>
-      <li>Customer satisfaction, or how long a fix took. Neither is in the data.</li>
+      <li>Whether a problem was truly fixed. "Relief" is the company's own coding, not proof of a fix. "Explanation only" is not failure in itself: some complaints have no merit.</li>
+      <li>Customer satisfaction, or how long a fix took. Neither is in the data, so satisfaction is not part of the decision.</li>
       <li>Why people complained. The data has no "reason for filing".</li>
       <li>What front-line agents think. Staff do not appear in this data.</li>
       <li>Our own firm's figures. These are industry complaints to the regulator, not one firm's internal cases.</li>

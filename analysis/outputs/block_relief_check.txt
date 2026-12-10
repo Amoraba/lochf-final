@@ -1,0 +1,12 @@
+Company names containing 'block': {'Block, Inc.': 74175, 'Blockchain.com, Inc.': 351, 'Javitch, Block & Rathbone LLC': 329, 'Block Land Transfer, LLC': 1, 'BlockFi Inc': 182}
+Relief = monetary + non-monetary ('Closed with relief' is the retired pre-2017 code)
+
+who              scope                       window                         closed    mon nonmon relief      %
+Block, Inc.      Payments (money transfer)   before 16 Jan 2025              6,980     23      1     24   0.34
+Block, Inc.      Payments (money transfer)   up to and incl. 16 Jan 2025     8,404     23      1     24   0.29
+Block, Inc.      All products                before 16 Jan 2025             11,642     86      1     87   0.75
+Block, Inc.      All products                up to and incl. 16 Jan 2025    13,090     86      1     87   0.66
+Other companies  Payments (money transfer)   before 16 Jan 2025             78,493  7,302  4,178 11,480  14.63
+Other companies  Payments (money transfer)   up to and incl. 16 Jan 2025    81,424  7,318  4,180 11,498  14.12
+Other companies  All products                before 16 Jan 2025           7,402,139 171,518 2,522,522 2,694,040  36.40
+Other companies  All products                up to and incl. 16 Jan 2025  7,424,792 171,664 2,530,070 2,701,734  36.39

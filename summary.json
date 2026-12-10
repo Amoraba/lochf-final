@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "Payments complaints summary for the decision view",
-  "firm": "Typical, unnamed US money-transfer firm (industry-wide CFPB evidence; not a real firm's data)",
+  "firm": "Mid-sized US payments app, typical and unnamed (CFPB complaints across many firms; not this firm's own record)",
   "source": "CFPB Consumer Complaint Database, complaints.csv, snapshot 2 Dec 2026",
   "source_sha256": "c8fc9bdd92fd4863083328b43801370e45904b095cd8b7f25ec4ccb8773be0c7",
   "file": "complaints.csv",

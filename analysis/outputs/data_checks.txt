@@ -1,0 +1,14 @@
+1. Records (csv parser): 19,579,889; unique Complaint IDs: 19,579,889; duplicates: 0
+
+2. Company response values, payment complaints:
+   Closed with explanation              178,453  closed, no relief
+   Closed with monetary relief           12,276  relief (closed)
+   Closed with non-monetary relief        7,880  relief (closed)
+   In progress                            1,563  NOT closed
+   Untimely response                        611  NOT closed
+
+3. Hidden figure (timely & closed -> explanation only) by cutoff:
+   no cutoff                                175,840 of 195,811 = 89.80%   excluded payment rows: 0
+   received on/before 2026-11-02 (30 days)  174,634 of 194,434 = 89.82%   excluded payment rows: 2,328 (in progress: 887)
+   received on/before 2026-10-03 (60 days)  172,052 of 191,298 = 89.94%   excluded payment rows: 6,168 (in progress: 1,537)
+   received on/before 2026-09-03 (90 days)  169,316 of 187,964 = 90.08%   excluded payment rows: 9,582 (in progress: 1,554)
