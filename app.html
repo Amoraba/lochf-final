@@ -151,14 +151,15 @@
   </section>
 
   <section class="card span-5" aria-labelledby="now">
-    <p class="eyebrow">Today vs proposed</p>
+    <p class="eyebrow">Today vs what it misses</p>
     <h2 id="now">What gets measured</h2>
     <div class="tiles">
       <div class="tile"><div class="muted">Today: answered on time</div><div class="n" id="m-timely">…</div>
         <div class="meter"><span id="m-timely-bar" style="background:var(--text-secondary)"></span></div><div class="muted" id="m-timely-d"></div></div>
-      <div class="tile"><div class="muted">Proposed: got relief</div><div class="n" id="m-relief">…</div>
+      <div class="tile"><div class="muted">Nearest in the data: got relief</div><div class="n" id="m-relief">…</div>
         <div class="meter"><span id="m-relief-bar" style="background:var(--series-1)"></span></div><div class="muted" id="m-relief-d"></div></div>
     </div>
+    <p class="muted" style="margin-top:10px">The proposed measure is the share of closed complaints <em>not</em> flagged "not fixed" (the voice route below). The CFPB data has no such flag, so relief is the nearest outcome it records.</p>
     <div class="src" id="m-src"></div>
   </section>
 
