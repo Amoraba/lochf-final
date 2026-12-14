@@ -1,6 +1,6 @@
 """
 09_data_checks.py
-Checks asked for in Victor's proposal feedback (10 Dec 2026), on the 2 Dec 2026 snapshot:
+Checks asked for in the lecturer's proposal feedback (10 Dec 2026), on the 2 Dec 2026 snapshot:
   1. Record count with a CSV parser and duplicate Complaint IDs.
   2. Every "Company response to consumer" value for payment complaints, with counts,
      so the "closed" set is stated exactly.

@@ -1,6 +1,6 @@
 """
 08_block_relief_check.py
-Victor's note (10 Dec): he could not reproduce Block's 0.34% relief before the order.
+The lecturer's note (10 Dec): the lecturer could not reproduce Block's 0.34% relief before the order.
 On the CFPB search he found 87 of 13,090 closed with relief (about 0.7%) for Block, Inc.
 up to 16 Jan 2025. This script states window, company match and denominator, and shows
 the counts (not only the shares), for payments-only and for all products, with the
