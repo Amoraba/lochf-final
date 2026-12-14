@@ -15,18 +15,15 @@ Each decision links to the evidence that dates it: a commit, an [`ai-log/`](../a
 
 ## How I decide
 
-<!-- TO WRITE IN YOUR OWN WORDS (2–3 sentences): how you usually decide — instinct, data, AI, other people —
-and what this project showed. Example of what to cover, not text to copy: where you started (instinct or a hunch),
-what you checked it against, and when other people (the lecturer) or the AI changed a decision. -->
+So I started thinking about data with complaints and how it might not show very clear details at first glance, then looked into parameters like resolution to find cases such as the record.
 
-**[Your words here]**
+My instinct came from my knowledge of how customer care teams are normally measured and thinking for a regulator lens I wanted to examine the quality of such answers to the complaints 
+
+The feedback I got from the lecturer also about Block's 0.34% made me rethink my process 
+On the AI feedback, I got a claim that older customers are underserved which I thought was a mistake from AI 
+
 
 ## A bias I caught in myself
 
-<!-- TO WRITE IN YOUR OWN WORDS: name the bias, the moment (date + evidence), and what you did about it.
-Candidates from the record — pick only one that is honestly true for you:
-  - Overconfidence / confirmation: trusting the Block 0.34% until the lecturer could not reproduce it (10 Dec; K4, ai-log 22).
-  - Anchoring: writing the decision hunch after the AI had shown headline payment numbers (2 Dec; ai-log 3).
-  - Automation bias: accepting an AI number before checking it (e.g. the "about 196,000" closed estimate, ai-log 13). -->
+A bias was at the first 3 days where I was thinking that I knew the answer in advance but I was wrong, there are actual cases that we can see in the exact segment I selected but the numbers were not as I had expected at the beginning 
 
-**[Your words here]**
