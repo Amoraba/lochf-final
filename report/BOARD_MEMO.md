@@ -11,8 +11,8 @@ Across the industry, 98.3% of payment complaints to the CFPB got a timely respon
 got an explanation only**: no money back and no fix. The timely figure cannot show this.
 
 Timeliness does not separate firms that fix problems from those that do not: of 75 payment firms with 100 or more
-complaints, 44 are at least 99% timely, and their relief rates range from 0% to 33.2%. Block, Inc. was 99–100% timely
-every year, yet before the CFPB's order of 16 January 2025 it gave relief in 24 of 6,980 closed money-transfer
+complaints, 44 are at least 99% timely, and their relief rates range from 0% to 33.2%. Block, Inc. was 99% timely
+overall, yet before the CFPB's order of 16 January 2025 it gave relief in 24 of 6,980 closed money-transfer
 complaints (0.34%), against 14.63% at other firms. The order found Block "delayed or avoided investigations" (¶22)
 and set up to $120 million in redress (¶117) and a $55 million penalty (¶126).
 

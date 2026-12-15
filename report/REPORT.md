@@ -27,14 +27,14 @@ refuses; the Head of Customer Operations implements.
 | — | Answered on time (the current target) | 197,374 of 200,783 = 98.3% |
 | F4 | Firms with 100+ complaints that are ≥99% timely | 44 of 75; their relief ranges **0% to 33.2%**; rank correlation of timely and relief across all 75 = 0.25 |
 | F3 | One firm (Block, Inc.) | 29.3% of payment complaints, 0.05% relief; relief without it **14.38%** |
-| F2 | January 2025 | 49,743 complaints in a month (about 1,300 a month in 2024); 12,644 about Block on 17 Jan 2025, the day after the CFPB order |
+| F2 | January 2025 | 49,743 complaints in a month (about 1,400 a month in 2024); 12,644 about Block on 17 Jan 2025, the day after the CFPB order |
 | F5 | Domestic (US) money transfer | 99.33% timely, **5.37%** relief (87,291 complaints) |
 | F6 | Older American tag / phone channel | relief 15.45% / 12.83%, against 9.63% untagged / 9.97% web |
 
 The current target is met almost everywhere and tells the board almost nothing. Nearly every firm is timely, yet
 relief varies from none to a third of cases, so timeliness cannot tell a firm that fixes problems from one that does
-not (F4). The industry average also misleads: one firm's surge pulls relief down to 10.15%, when most firms fix 14–22%
-of cases (F3). Only the full file shows this; a yearly total or a sample would have hidden the January 2025 surge (F2).
+not (F4). The industry average also misleads: one firm's surge pulls relief down to 10.15%, when the other firms together give relief in
+14.38% of cases (F3). Only the full file shows this; a yearly total or a sample would have hidden the January 2025 surge (F2).
 
 My hunch asked whether one product carries the problem. Within payments, it is sharpest in domestic transfers (F5),
 which is where the pilot should start. But the main pattern is not one product: it is a process that is measured on the
@@ -69,7 +69,7 @@ for improvement", 2,032 that the company "acted appropriately", and 170,145 (86%
 (inferred):* **a complaint answered is a complaint handled.** It is never stated, but it is what makes the 89.8% invisible.
 
 **Human factors: metric gaming (Campbell, 1979).** The more one measure drives decisions, the more it distorts the work
-it measures. Block was 99–100% timely every year, yet gave relief in 24 of 6,980 closed money-transfer complaints received
+it measures. Block was 99% timely overall, yet gave relief in 24 of 6,980 closed money-transfer complaints received
 before 16 Jan 2025 (0.34%), against 11,480 of 78,493 (14.63%) at other firms. The measured target was met in full while
 the unmeasured outcome nearly vanished. A customer saw it from outside:
 

@@ -32,7 +32,7 @@ authority or of whether customers were heard. It is the better guide to *the dec
 ## Human factors: metric gaming (Campbell, 1979)
 
 Campbell's law: the more a single measure is used for decisions, the more it distorts the process it measures. One behaviour in
-the data shows it. Block was **99–100% timely every year**, yet closed money-transfer complaints received before 16 Jan 2025 with
+the data shows it. Block was **99% timely overall**, yet closed money-transfer complaints received before 16 Jan 2025 with
 relief in **24 of 6,980 (0.34%)**, against **11,480 of 78,493 (14.63%)** at other firms (K4). The measured target was met in
 full while the unmeasured outcome nearly vanished. A customer saw the same thing from the outside: "closed the case 2 hrs after
 I filed the complaint" (R2, Complaint 5290733).
